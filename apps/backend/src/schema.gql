@@ -1,0 +1,116 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type User {
+  id: String!
+  email: String!
+  name: String!
+  role: Role!
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+"""User roles for access control"""
+enum Role {
+  MANAGER
+  STORE_KEEPER
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type AuthPayload {
+  accessToken: String!
+  user: User!
+}
+
+type Product {
+  id: String!
+  name: String!
+  description: String
+  price: Float!
+  quantity: Int!
+  category: String!
+  sku: String!
+  imageUrl: String
+  createdAt: DateTime!
+  updatedAt: DateTime!
+}
+
+type ProductsResponse {
+  products: [Product!]!
+  total: Int!
+}
+
+type DashboardStats {
+  totalProducts: Int!
+  totalQuantity: Int!
+  totalValue: Float!
+  lowStockProducts: Int!
+  categoryStats: [CategoryStats!]!
+}
+
+type CategoryStats {
+  category: String!
+  count: Int!
+  totalValue: Float!
+}
+
+type Query {
+  me: User!
+  users: [User!]!
+  products(filter: ProductFilterInput): ProductsResponse!
+  product(id: String!): Product!
+  categories: [String!]!
+  dashboardStats: DashboardStats!
+}
+
+input ProductFilterInput {
+  search: String
+  category: String
+  limit: Int = 10
+  offset: Int = 0
+}
+
+type Mutation {
+  login(input: LoginInput!): AuthPayload!
+  register(input: RegisterInput!): AuthPayload!
+  registerManager(input: RegisterInput!): AuthPayload!
+  createProduct(input: CreateProductInput!): Product!
+  updateProduct(id: String!, input: UpdateProductInput!): Product!
+  deleteProduct(id: String!): Product!
+}
+
+input LoginInput {
+  email: String!
+  password: String!
+}
+
+input RegisterInput {
+  email: String!
+  password: String!
+  name: String!
+}
+
+input CreateProductInput {
+  name: String!
+  description: String
+  price: Float!
+  quantity: Int!
+  category: String!
+  sku: String!
+  imageUrl: String
+}
+
+input UpdateProductInput {
+  name: String
+  description: String
+  price: Float
+  quantity: Int
+  category: String
+  sku: String
+  imageUrl: String
+}
